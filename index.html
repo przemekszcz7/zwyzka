@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zwyżka Koszowa Chrzanów - Usługi Podnośnikiem Koszowym</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700;800;900&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <link rel="icon" type="image/jpeg" href="https://i.ibb.co/ZpSFf5r2/650404882-26078796885063948-513106222424949105-n.jpg" />
+
+  <style>
+    :root {
+      --dark: #1a1108;
+      --dark-mid: #2a1c0e;
+      --dark-soft: #3a2510;
+      --orange: #d4570a;
+      --orange-bright: #e8620b;
+      --red: #c0231e;
+      --beige: #f5ede0;
+      --beige-mid: #ede0cc;
+      --beige-dark: #c9b89a;
+      --white: #faf7f2;
+      --font-display: 'Oswald', sans-serif;
+      --font-body: 'Source Sans 3', sans-serif;
+    }
+
+    /* Base reset */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 70px;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--beige);
+      color: var(--dark);
+      line-height: 1.75;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Utility layouts */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      position: relative;
+      z-index: 5;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+    }
+
+    /* Typography */
+    h1, h2, h3, h4, .logo {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      font-size: 1.05rem;
+      color: var(--dark-mid);
+    }
+
+    /* Diagonal Stripe Textures */
+    .diagonal-stripes {
+      background-image: repeating-linear-gradient(
+        45deg,
+        var(--dark) 0px,
+        var(--dark) 10px,
+        var(--dark-mid) 10px,
+        var(--dark-mid) 20px
+      );
+    }
+
+    /* Navbar styling */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: var(--dark);
+      border-bottom: 2px solid var(--orange);
+      padding: 1rem 0;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      text-decoration: none;
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .logo-orange { color: var(--orange); }
+    .logo-white { color: var(--white); }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-link {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      color: var(--beige);
+      text-decoration: none;
+      position: relative;
+      padding: 0.25rem 0;
+      transition: color 0.3s;
+    }
+
+    .nav-link:hover {
+      color: var(--orange-bright);
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--orange);
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* Hamburger & Mobile Menu */
+    .hamburger-btn {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 28px;
+      height: 18px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .hamburger-btn .bar {
+      width: 100%;
+      height: 3px;
+      background-color: var(--white);
+      transition: all 0.3s ease;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger-btn { display: flex; }
+    }
+
+    .hamburger-btn.active .bar:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+      background-color: var(--orange-bright);
+    }
+    .hamburger-btn.active .bar:nth-child(2) {
+      opacity: 0;
+    }
+    .hamburger-btn.active .bar:nth-child(3) {
+      transform: translateY(-8px) rotate(-45deg);
+      background-color: var(--orange-bright);
+    }
+
+    .mobile-menu {
+      position: fixed;
+      top: 66px;
+      left: 0;
+      width: 100%;
+      background-color: var(--dark);
+      border-bottom: 3px solid var(--orange);
+      display: flex;
+      flex-direction: column;
+      padding: 1.5rem 0;
+      gap: 1.25rem;
+      z-index: 999;
+      transform: translateY(-150%);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+
+    .mobile-menu.active {
+      transform: translateY(0);
+    }
+
+    .mobile-link {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--beige);
+      text-decoration: none;
+      text-align: center;
+      padding: 0.4rem 0;
+      transition: color 0.3s;
+    }
+
+    .mobile-link:hover {
+      color: var(--orange-bright);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 1rem;
+      padding: 1.1rem 2rem;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--orange) 0%, var(--red) 100%);
+      color: var(--white);
+      box-shadow: 5px 5px 0px var(--dark);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--orange-bright) 0%, var(--red) 100%);
+      transform: translateY(-2px);
+      box-shadow: 7px 7px 0px var(--dark);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid var(--beige-dark);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--white);
+      color: var(--dark);
+      border-color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    /* Section layout */
+    section {
+      position: relative;
+    }
+
+    .section-badge {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 0.75rem;
+      border-left: 3px solid var(--orange);
+      padding-left: 0.5rem;
+    }
+
+    .section-badge.badge-white {
+      color: var(--white);
+      border-left-color: var(--orange-bright);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-desc {
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      min-height: calc(100vh - 66px);
+      display: flex;
+      align-items: center;
+      background-color: var(--dark);
+      background-image: 
+        linear-gradient(to top, var(--dark) 0%, rgba(26, 17, 8, 0.85) 50%, rgba(26, 17, 8, 0.45) 100%),
+        repeating-linear-gradient(45deg, rgba(212, 87, 10, 0.03) 0px, rgba(212, 87, 10, 0.03) 10px, transparent 10px, transparent 20px),
+        url('https://i.ibb.co/jkR9BB4Q/651048957-26078796885063948-513106222424949105-n.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      padding: 6rem 0;
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 4vw), 0 100%);
+      z-index: 10;
+    }
+
+    .hero-content {
+      max-width: 800px;
+    }
+
+    .hero-label {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--orange-bright);
+      letter-spacing: 0.3em;
+      margin-bottom: 1rem;
+    }
+
+    .hero-title {
+      font-size: clamp(3.2rem, 9vw, 6.8rem);
+      font-weight: 900;
+      line-height: 0.95;
+      color: var(--white);
+      margin-bottom: 2rem;
+    }
+
+    .text-gradient {
+      background: linear-gradient(135deg, var(--orange) 0%, var(--red) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: block;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.4rem, 3.5vw, 2.5rem);
+      font-weight: 600;
+      color: var(--white);
+      display: block;
+      margin-top: 0.5rem;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .spec-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: var(--dark);
+      border-left: 3px solid var(--orange);
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+      padding: 0.6rem 1.2rem;
+    }
+
+    .spec-icon {
+      color: var(--orange-bright);
+    }
+
+    .hero-description {
+      color: var(--beige);
+      font-size: 1.2rem;
+      font-weight: 400;
+      max-width: 600px;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    /* O Usłudze */
+    .o-usludze-section {
+      background-color: var(--beige);
+      padding-top: calc(5rem + 4vw);
+      padding-bottom: 7rem;
+      margin-top: -4vw;
+      z-index: 9;
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 4vw), 0 100%);
+    }
+
+    .specs-card {
+      background-color: var(--dark);
+      border-top: 4px solid var(--orange);
+      padding: 2.5rem;
+      box-shadow: 10px 10px 0px rgba(0,0,0,0.15);
+      position: relative;
+    }
+
+    .specs-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 80px;
+      height: 80px;
+      background-image: repeating-linear-gradient(45deg, rgba(212, 87, 10, 0.08) 0px, rgba(212, 87, 10, 0.08) 2px, transparent 2px, transparent 10px);
+    }
+
+    .card-label {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--orange);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.25rem;
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+    }
+
+    .specs-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .specs-list li {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .list-icon {
+      font-size: 1.5rem;
+      color: var(--orange);
+      background-color: var(--dark-mid);
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 3px solid var(--red);
+    }
+
+    .list-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .spec-label {
+      font-size: 0.75rem;
+      color: var(--beige-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .spec-value {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.1;
+    }
+
+    .specs-list li:nth-child(1) .spec-value,
+    .specs-list li:nth-child(2) .spec-value {
+      color: var(--orange-bright);
+      font-size: 2rem;
+      font-weight: 950;
+    }
+
+    .chips-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 2rem;
+    }
+
+    .chip {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      color: var(--dark);
+      background-color: var(--beige-mid);
+      border: 1px solid var(--orange);
+      padding: 0.4rem 1rem;
+      transition: all 0.3s;
+    }
+
+    .chip:hover {
+      background-color: var(--orange);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    /* Obszar Działania */
+    .obszar-section {
+      padding-top: calc(5rem + 4vw);
+      padding-bottom: 7rem;
+      margin-top: -4vw;
+      z-index: 8;
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 4vw), 0 100%);
+    }
+
+    .text-center { text-align: center; }
+    .text-white { color: var(--white); }
+    .text-beige { color: var(--beige); }
+    
+    .cities-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3.5rem;
+    }
+
+    @media (max-width: 900px) {
+      .cities-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .cities-grid { grid-template-columns: 1fr; }
+    }
+
+    .city-item {
+      background: rgba(42, 28, 14, 0.4);
+      border: 1px solid rgba(212, 87, 10, 0.15);
+      border-left: 4px solid var(--orange);
+      padding: 1.5rem;
+      font-family: var(--font-display);
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--white);
+      transition: all 0.3s;
+    }
+
+    .city-item:hover {
+      background: rgba(42, 28, 14, 0.8);
+      border-left-color: var(--orange-bright);
+      transform: scale(1.03);
+    }
+
+    .city-item.city-primary {
+      color: var(--orange-bright);
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1;
+      grid-column: span 1;
+    }
+
+    .city-item:not(.city-primary) {
+      font-size: clamp(1.4rem, 2.5vw, 2.2rem);
+      line-height: 1.1;
+    }
+
+    .city-item.city-italic {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-style: italic;
+      text-transform: none;
+      color: var(--beige-dark);
+      font-size: clamp(1.2rem, 2vw, 1.6rem);
+    }
+
+    .gradient-divider {
+      height: 4px;
+      background: linear-gradient(90deg, transparent 0%, var(--orange) 35%, var(--red) 65%, transparent 100%);
+      width: 75%;
+      margin: 3.5rem auto 0 auto;
+    }
+
+    /* Zdjęcie / Sprzęt */
+    .sprzet-section {
+      background-color: var(--beige);
+      padding-top: calc(5rem + 4vw);
+      padding-bottom: 7rem;
+      margin-top: -4vw;
+      z-index: 7;
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 4vw), 0 100%);
+    }
+
+    .skewed-frame-wrapper {
+      margin: 3rem 0;
+    }
+
+    .skewed-container {
+      overflow: hidden;
+      transform: skewY(-2.5deg);
+      border: 4px solid var(--orange);
+      position: relative;
+    }
+
+    .skewed-container img {
+      transform: skewY(2.5deg) scale(1.1);
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      .skewed-container img { height: 300px; }
+    }
+
+    .image-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background-color: rgba(26, 17, 8, 0.85);
+      color: var(--white);
+      padding: 1.25rem 1.5rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 1.1rem;
+      border-top: 3px solid var(--orange);
+      z-index: 10;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      .features-grid { grid-template-columns: 1fr; }
+    }
+
+    .feature-box {
+      background-color: var(--dark);
+      border-left: 4px solid var(--orange);
+      padding: 2rem;
+      box-shadow: 6px 6px 0px rgba(0,0,0,0.1);
+    }
+
+    .feature-icon {
+      font-size: 2.2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .feature-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-desc {
+      font-size: 0.95rem;
+      color: var(--beige-mid);
+    }
+
+    /* Kontakt Section */
+    .kontakt-section {
+      padding-top: calc(5rem + 4vw);
+      padding-bottom: 0;
+      margin-top: -4vw;
+      z-index: 6;
+      background-color: var(--dark);
+    }
+
+    .kontakt-container {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      width: 100%;
+    }
+
+    @media (max-width: 991px) {
+      .kontakt-container { grid-template-columns: 1fr; }
+    }
+
+    .kontakt-left {
+      padding: 1rem 1.5rem 5rem 1.5rem;
+      max-width: 700px;
+      justify-self: end;
+      width: 100%;
+    }
+
+    .kontakt-subtext {
+      color: var(--beige-mid);
+      margin-bottom: 2.5rem;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+      margin-bottom: 3rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .contact-icon-wrapper {
+      background-color: var(--dark-mid);
+      width: 54px;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 3px solid var(--orange);
+    }
+
+    .icon-svg {
+      width: 24px;
+      height: 24px;
+      stroke: var(--orange-bright);
+    }
+
+    .contact-text-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .detail-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--beige-dark);
+      letter-spacing: 0.1em;
+    }
+
+    .phone-link {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5vw, 3rem);
+      font-weight: 850;
+      color: var(--orange);
+      text-decoration: none;
+      line-height: 1;
+      transition: color 0.3s;
+    }
+
+    .phone-link:hover {
+      color: var(--orange-bright);
+    }
+
+    .email-link, .location-value {
+      font-size: clamp(1.2rem, 3.5vw, 1.5rem);
+      font-family: var(--font-display);
+      font-weight: 600;
+      color: var(--white);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .email-link:hover {
+      color: var(--orange-bright);
+    }
+
+    .btn-fb {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      background-color: var(--orange);
+      color: var(--white);
+      font-family: var(--font-display);
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 1.1rem 2rem;
+      text-decoration: none;
+      transition: all 0.3s;
+      box-shadow: 4px 4px 0px rgba(0,0,0,0.4);
+    }
+
+    .btn-fb:hover {
+      background-color: var(--orange-bright);
+      transform: translateY(-2px);
+    }
+
+    .fb-icon-svg {
+      width: 20px;
+      height: 20px;
+      fill: var(--white);
+    }
+
+    /* Right Split Column with Diagonal cut */
+    .kontakt-right {
+      background: linear-gradient(135deg, var(--orange) 0%, var(--red) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 2rem;
+      position: relative;
+    }
+
+    @media (min-width: 992px) {
+      .kontakt-right {
+        clip-path: polygon(15% 0, 100% 0, 100% 100%, 0 100%);
+        margin-left: -12%;
+        padding-left: 12%;
+      }
+    }
+
+    .gradient-content {
+      text-align: center;
+    }
+
+    .number-big {
+      font-family: var(--font-display);
+      font-size: clamp(4.5rem, 8vw, 7.5rem);
+      font-weight: 950;
+      color: var(--white);
+      line-height: 0.85;
+      letter-spacing: -3px;
+    }
+
+    .call-now-label {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      color: var(--white);
+      text-transform: uppercase;
+      margin-top: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .up-arrow-svg {
+      width: 54px;
+      height: 54px;
+      stroke: var(--white);
+      animation: bounce 2s infinite ease-in-out;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    /* Footer */
+    .footer {
+      background-color: #120d05;
+      padding-top: 5rem;
+      border-top: 3px solid var(--orange);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3rem;
+      padding-bottom: 4rem;
+    }
+
+    @media (max-width: 768px) {
+      .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+    }
+
+    .footer-sub {
+      color: var(--beige-dark);
+      margin-top: 0.5rem;
+      font-size: 0.95rem;
+    }
+
+    .footer-col-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      color: var(--white);
+      margin-bottom: 1.25rem;
+    }
+
+    .area-list {
+      color: var(--beige-dark);
+      font-size: 0.95rem;
+    }
+
+    .footer-contact-item {
+      color: var(--beige);
+      font-size: 0.95rem;
+    }
+
+    .phone-text {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      color: var(--orange-bright);
+      font-weight: 700;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(245, 237, 224, 0.08);
+      padding: 1.5rem 0;
+    }
+
+    .footer-bottom-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    @media (max-width: 600px) {
+      .footer-bottom-flex { flex-direction: column; gap: 1rem; text-align: center; }
+    }
+
+    .copyright-text {
+      color: var(--beige-dark);
+      font-size: 0.85rem;
+    }
+
+    .footer-social .fb-icon-svg {
+      width: 24px;
+      height: 24px;
+      fill: var(--white);
+      transition: fill 0.3s;
+    }
+
+    .footer-social .fb-icon-svg:hover {
+      fill: var(--orange);
+    }
+
+    /* Intersection Observer Animation Classes */
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(35px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .scroll-reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-animate-1 { opacity: 0; animation: slideIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .hero-animate-2 { opacity: 0; animation: slideIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards; }
+    .hero-animate-3 { opacity: 0; animation: slideIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards; }
+    .hero-animate-4 { opacity: 0; animation: slideIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards; }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Staggered City Reveal classes */
+    .city-item {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    
+    .city-item.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Prefers Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-delay: 0s !important;
+        animation-duration: 0s !important;
+        transition-duration: 0s !important;
+        transform: none !important;
+      }
+      .scroll-reveal, .city-item, .hero-animate-1, .hero-animate-2, .hero-animate-3, .hero-animate-4 {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="logo">
+        <span class="logo-orange">ZWYŻKA</span>
+        <span class="logo-white">KOSZOWA</span>
+      </a>
+      
+      <nav class="nav-links">
+        <a href="#o-usludze" class="nav-link">O usłudze</a>
+        <a href="#obszar" class="nav-link">Obszar</a>
+        <a href="#sprzet" class="nav-link">Sprzęt</a>
+        <a href="#kontakt" class="nav-link">Kontakt</a>
+      </nav>
+      
+      <button class="hamburger-btn" aria-label="Otwórz menu" id="hamburger-btn">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#o-usludze" class="mobile-link">O usłudze</a>
+    <a href="#obszar" class="mobile-link">Obszar</a>
+    <a href="#sprzet" class="mobile-link">Sprzęt</a>
+    <a href="#kontakt" class="mobile-link">Kontakt</a>
+  </div>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero-section">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-label hero-animate-1">PROFESJONALNE USŁUGI</div>
+          <h1 class="hero-title">
+            <span class="hero-line hero-animate-2">ZWYŻKA</span>
+            <span class="hero-line text-gradient hero-animate-3">KOSZOWA</span>
+            <span class="hero-subtitle hero-animate-4">CHRZANÓW I OKOLICE</span>
+          </h1>
+          
+          <div class="hero-badges hero-animate-4">
+            <span class="spec-badge">
+              <span class="spec-icon">↕</span> WYSIĘG 20M
+            </span>
+            <span class="spec-badge">
+              <span class="spec-icon">⚖</span> UDŹWIG 250KG
+            </span>
+            <span class="spec-badge">
+              <span class="spec-icon">🔄</span> OBROTOWY KOSZ
+            </span>
+          </div>
+          
+          <p class="hero-description hero-animate-4">
+            Nissan Cabstar z podnośnikiem koszowym — szybko, bezpiecznie, profesjonalnie.
+          </p>
+          
+          <div class="hero-actions hero-animate-4">
+            <a href="tel:784502459" class="btn btn-primary">Zadzwoń: 784 502 459</a>
+            <a href="mailto:m.bigos@onet.pl" class="btn btn-outline">Napisz do nas</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- O USŁUDZE SECTION -->
+    <section id="o-usludze" class="o-usludze-section">
+      <div class="container grid-2">
+        
+        <!-- Left: Equipment Specs Card -->
+        <div class="specs-card scroll-reveal">
+          <div class="card-label">NASZ SPRZĘT</div>
+          <h3 class="card-title">Nissan Cabstar</h3>
+          <ul class="specs-list">
+            <li>
+              <div class="list-icon">↕</div>
+              <div class="list-text">
+                <span class="spec-label">Wysięg roboczy</span>
+                <span class="spec-value">20 metrów</span>
+              </div>
+            </li>
+            <li>
+              <div class="list-icon">⚖</div>
+              <div class="list-text">
+                <span class="spec-label">Udźwig kosza</span>
+                <span class="spec-value">250 kg</span>
+              </div>
+            </li>
+            <li>
+              <div class="list-icon">🔄</div>
+              <div class="list-text">
+                <span class="spec-label">Regulacja kosza</span>
+                <span class="spec-value">Regulowany obrót</span>
+              </div>
+            </li>
+            <li>
+              <div class="list-icon">✅</div>
+              <div class="list-text">
+                <span class="spec-label">Gwarancja bezpieczeństwa</span>
+                <span class="spec-value">Ubezpieczony i sprawny technicznie</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Right: Description -->
+        <div class="about-content scroll-reveal">
+          <div class="section-badge">CZYM SIĘ ZAJMUJEMY</div>
+          <h2 class="section-title">BEZPIECZNA PRACA NA WYSOKOŚCI</h2>
+          <p class="section-desc">
+            Oferujemy wynajem zwyżki koszowej wraz z operatorem na terenie Chrzanowa i okolicznych miejscowości. Nasz podnośnik koszowy na samochodzie Nissan Cabstar to niezawodne rozwiązanie wszędzie tam, gdzie potrzebna jest praca na wysokości — szybko, bezpiecznie i bez kompromisów.
+          </p>
+          <div class="chips-container">
+            <span class="chip">Przycinanie drzew</span>
+            <span class="chip">Mycie elewacji</span>
+            <span class="chip">Montaż reklam</span>
+            <span class="chip">Prace elektryczne</span>
+            <span class="chip">Czyszczenie rynien</span>
+            <span class="chip">Prace budowlane</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- OBSZAR DZIAŁANIA SECTION -->
+    <section id="obszar" class="obszar-section diagonal-stripes">
+      <div class="container text-center">
+        <div class="section-badge badge-white">GDZIE DZIAŁAMY</div>
+        <h2 class="section-title text-white">TWÓJ REGION</h2>
+        <p class="section-desc text-beige">Obsługujemy klientów w promieniu Chrzanowa i okolic:</p>
+        
+        <div class="cities-grid-wrapper">
+          <div class="cities-grid">
+            <div class="city-item city-primary">CHRZANÓW</div>
+            <div class="city-item">LIBIĄŻ</div>
+            <div class="city-item">TRZEBINIA</div>
+            <div class="city-item">JAWORZNO</div>
+            <div class="city-item">ALWERNIA</div>
+            <div class="city-item city-italic">I OKOLICE...</div>
+          </div>
+        </div>
+
+        <div class="gradient-divider"></div>
+      </div>
+    </section>
+
+    <!-- POJAZD / SHOWCASE SECTION -->
+    <section id="sprzet" class="sprzet-section">
+      <div class="container">
+        <div class="text-center">
+          <div class="section-badge">NASZ POJAZD</div>
+          <h2 class="section-title text-dark">PREZENTACJA SPRZĘTU</h2>
+        </div>
+
+        <div class="skewed-frame-wrapper scroll-reveal">
+          <div class="skewed-container">
+            <img src="https://i.ibb.co/jkR9BB4Q/651048957-26078796885063948-513106222424949105-n.jpg" alt="Podnośnik koszowy Nissan Cabstar Chrzanów" loading="lazy">
+            <div class="image-caption">Nissan Cabstar — Wysięg 20m | Udźwig 250kg</div>
+          </div>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-box scroll-reveal">
+            <div class="feature-icon font-bold">🏗️</div>
+            <h4 class="feature-title">Wysięg 20m</h4>
+            <p class="feature-desc">Sięgamy tam, gdzie inne metody zawodzą.</p>
+          </div>
+          <div class="feature-box scroll-reveal">
+            <div class="feature-icon font-bold">⚖️</div>
+            <h4 class="feature-title">Udźwig 250 kg</h4>
+            <p class="feature-desc">Bezpieczna praca nawet z ciężkim sprzętem.</p>
+          </div>
+          <div class="feature-box scroll-reveal">
+            <div class="feature-icon font-bold">🔄</div>
+            <h4 class="feature-title">Obrotowy kosz</h4>
+            <p class="feature-desc">Regulowany obrót dla pełnej swobody pracy.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAKT SECTION -->
+    <section id="kontakt" class="kontakt-section">
+      <div class="kontakt-container">
+        
+        <!-- Left: Dark Contact details -->
+        <div class="kontakt-left scroll-reveal">
+          <div class="section-badge">KONTAKT</div>
+          <h2 class="section-title text-white">POROZMAWIAJMY</h2>
+          <p class="kontakt-subtext">Zadzwoń lub napisz — wycenę podamy szybko i bez zobowiązań.</p>
+          
+          <div class="contact-details">
+            <div class="contact-item">
+              <div class="contact-icon-wrapper">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div class="contact-text-group">
+                <span class="detail-label">TELEFON</span>
+                <a href="tel:784502459" class="phone-link">784 502 459</a>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon-wrapper">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div class="contact-text-group">
+                <span class="detail-label">EMAIL</span>
+                <a href="mailto:m.bigos@onet.pl" class="email-link">m.bigos@onet.pl</a>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon-wrapper">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div class="contact-text-group">
+                <span class="detail-label">LOKALIZACJA</span>
+                <span class="location-value">Chrzanów, 32-500</span>
+              </div>
+            </div>
+          </div>
+
+          <a href="https://www.facebook.com/profile.php?id=61583579625018" target="_blank" rel="noopener noreferrer" class="btn btn-fb">
+            <svg class="fb-icon-svg" viewBox="0 0 24 24">
+              <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.56-.93 8-4.96 8-9.75z"/>
+            </svg>
+            Znajdź nas na Facebooku
+          </a>
+        </div>
+
+        <!-- Right: Animated Colossal gradient numbers page -->
+        <div class="kontakt-right">
+          <div class="gradient-content">
+            <div class="phone-numbers">
+              <div class="number-big">784</div>
+              <div class="number-big">502 459</div>
+            </div>
+            <div class="call-now-label">Zadzwoń teraz</div>
+            <div class="bounce-arrow-wrapper">
+              <svg class="up-arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="19" x2="12" y2="5"></line>
+                <polyline points="5 12 12 5 19 12"></polyline>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="#hero" class="logo" style="margin-bottom: 0.5rem;">
+          <span class="logo-orange">ZWYŻKA</span>
+          <span class="logo-white">KOSZOWA</span>
+        </a>
+        <p class="footer-sub">Chrzanów i okolice</p>
+      </div>
+      <div>
+        <h4 class="footer-col-title">OBSZAR DZIAŁANIA</h4>
+        <p class="area-list">Chrzanów · Libiąż · Trzebinia · Jaworzno · Alwernia</p>
+      </div>
+      <div>
+        <h4 class="footer-col-title">KONTAKT</h4>
+        <p class="footer-contact-item phone-text">784 502 459</p>
+        <p class="footer-contact-item">m.bigos@onet.pl</p>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <div class="container footer-bottom-flex">
+        <span class="copyright-text">© 2026 Usługi Zwyżką Koszową | Chrzanów 32-500</span>
+        <div class="footer-social">
+          <a href="https://www.facebook.com/profile.php?id=61583579625018" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <svg class="fb-icon-svg" viewBox="0 0 24 24">
+              <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.56-.93 8-4.96 8-9.75z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT FOR INTERACTIVE MODULES -->
+  <script>
+    // Hamburger Menu controller
+    const hamburgerBtn = document.getElementById('hamburger-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    hamburgerBtn.addEventListener('click', () => {
+      hamburgerBtn.classList.toggle('active');
+      mobileMenu.classList.toggle('active');
+    });
+
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        hamburgerBtn.classList.remove('active');
+        mobileMenu.classList.remove('active');
+      });
+    });
+
+    // Intersection Observer scroll transitions
+    const scrollReveals = document.querySelectorAll('.scroll-reveal');
+    const observerOptions = {
+      root: null,
+      threshold: 0.12,
+      rootMargin: '0px 0px -40px 0px'
+    };
+
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    scrollReveals.forEach(reveal => {
+      revealObserver.observe(reveal);
+    });
+
+    // Staggered view observer for cities
+    const citiesGrid = document.querySelector('.cities-grid-wrapper');
+    const cityItems = document.querySelectorAll('.city-item');
+
+    const citiesObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          cityItems.forEach((city, idx) => {
+            setTimeout(() => {
+              city.classList.add('active');
+            }, idx * 100);
+          });
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    if (citiesGrid) {
+      citiesObserver.observe(citiesGrid);
+    }
+  </script>
+</body>
+</html>

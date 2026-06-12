@@ -1,0 +1,6 @@
+{
+  "name": "Usługi Zwyżką Koszową",
+  "description": "Profesjonalne usługi podnośnikiem koszowym - Nissan Cabstar 20m. Chrzanów, Trzebinia, Libiąż i okolice.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
